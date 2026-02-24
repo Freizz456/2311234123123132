@@ -324,4 +324,35 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('Contact form would open here');
         });
     }
+
 });
+// Защита от быстрого копирования и просмотра
+(function() {
+    // 1. Запрет правой кнопки мыши
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    // 2. Запрет горячих клавиш
+    document.addEventListener('keydown', (e) => {
+        const forbidden = [
+            'F12',
+            'I', // Ctrl+Shift+I / Cmd+Alt+I
+            'J', // Ctrl+Shift+J
+            'U'  // Ctrl+U
+        ];
+        if (forbidden.includes(e.key) && (e.ctrlKey || e.metaKey || e.shiftKey || e.key === 'F12')) {
+            e.preventDefault();
+            return false;
+        }
+    });
+
+    // 3. Простой детектор консоли (необязательно)
+    const checkDevTools = () => {
+        const start = performance.now();
+        debugger; // Если консоль открыта, выполнение здесь замедлится
+        const end = performance.now();
+        if (end - start > 100) {
+            alert('Обнаружены инструменты разработчика. Некоторые функции могут быть ограничены.');
+        }
+    };
+    setInterval(checkDevTools, 1000);
+})();
